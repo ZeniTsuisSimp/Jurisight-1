@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: jurisight-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run_backend:app --bind 0.0.0.0:$PORT --workers 1 --timeout 600
+    envVars:
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: USE_EMBEDDINGS
+        value: "true"
+      - key: ENDEE_BASE_URL
+        sync: false
+      - key: ENDEE_TOKEN
+        sync: false
