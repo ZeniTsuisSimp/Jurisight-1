@@ -1,3 +1,4 @@
+
 services:
   - type: web
     name: jurisight-api
@@ -14,7 +15,3 @@ services:
         value: openai/gpt-oss-20b
       - key: USE_EMBEDDINGS
         value: "true"
-      - key: QDRANT_URL
-        sync: false
-      - key: QDRANT_API_KEY
-        sync: false
