@@ -7,7 +7,7 @@ import requests
 import streamlit as st
 
 st.set_page_config(
-    page_title="Jurisight 2.0 — Legal AI & RAG",
+    page_title="Jurisight — Legal AI & RAG",
     page_icon="⚖️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -442,7 +442,7 @@ def render_extra_rules_editor(key_prefix: str):
 # Sidebar Navigation & Live Telemetry
 # -----------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("## ⚖️ Jurisight 2.0")
+    st.markdown("## ⚖️ Jurisight")
     st.caption("Easy-Words Legal AI • Document RAG")
 
     page = st.radio(
@@ -505,7 +505,7 @@ st.markdown(
     <div class="j-hero">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
             <div>
-                <h2 style="margin:0;color:#ffffff;">⚖️ Jurisight 2.0</h2>
+                <h2 style="margin:0;color:#ffffff;">⚖️ Jurisight</h2>
                 <p style="margin:4px 0 0 0;color:#cbd5e1;font-size:0.95rem;">
                     Plain-English legal summaries, major clause checks &amp; custom AI rules, and a live <strong>Document RAG Chatbox</strong>.
                 </p>
@@ -637,7 +637,7 @@ if page == "Workspace & Summary":
         st.markdown(
             """
             <div class="j-card">
-                <h4 style="margin-top:0;">How Jurisight 2.0 Works</h4>
+                <h4 style="margin-top:0;">How Jurisight Works</h4>
                 <ol style="color:#cbd5e1;line-height:1.7;margin-bottom:0;">
                     <li><strong>Upload a PDF or DOCX &amp; set extra AI rules</strong> — Pick preset checks or add your own custom concerns.</li>
                     <li><strong>Document Indexing</strong> — Document chunks are embedded to support semantic search.</li>
