@@ -1,4 +1,4 @@
-# Jurisight 2.0 — Legal AI & Endee RAG
+# Jurisight — Legal AI & Endee RAG
 
 A Streamlit + Flask prototype for legal document summarization, major clause highlighting, and Endee-backed Retrieval-Augmented Generation (RAG) Q&A using the Groq API.
 
