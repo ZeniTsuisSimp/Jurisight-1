@@ -5,6 +5,9 @@ import pandas as pd
 import plotly.express as px
 import requests
 import streamlit as st
+from dotenv import load_dotenv
+
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
 st.set_page_config(
     page_title="Jurisight — Legal AI & RAG",
@@ -174,7 +177,18 @@ PRESET_EXTRA_RULES = [
 # -----------------------------------------------------------------------------
 # Session State Defaults
 # -----------------------------------------------------------------------------
-DEFAULT_API_URL = os.getenv("BACKEND_URL", "http://localhost:5000")
+def get_backend_url() -> str:
+    backend_url = os.getenv("BACKEND_URL")
+    if backend_url:
+        return backend_url.strip()
+
+    try:
+        return str(st.secrets["BACKEND_URL"]).strip()
+    except (FileNotFoundError, KeyError):
+        return "http://localhost:5000"
+
+
+DEFAULT_API_URL = get_backend_url()
 if "api_url" not in st.session_state:
     st.session_state.api_url = DEFAULT_API_URL
 if "doc_id" not in st.session_state:

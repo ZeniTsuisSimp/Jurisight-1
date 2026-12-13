@@ -22,6 +22,20 @@ Add your Groq API key to `.env` (`GROQ_API_KEY=...`). Never commit `.env`.
 ### Qdrant Configuration
 Qdrant uses embedded in-memory storage by default, so no separate service is required. To use a remote Qdrant instance, set `QDRANT_URL` and optionally `QDRANT_API_KEY` in `.env`. Set `QDRANT_PATH` to use local persistent storage instead.
 
+## Cloud Deployment
+Streamlit Community Cloud runs the frontend only. Deploy the Flask API separately using the repository's `render.yaml` blueprint, then configure:
+
+1. On the Render API service, set `GROQ_API_KEY`, `QDRANT_URL`, and `QDRANT_API_KEY`. Use a Qdrant Cloud cluster for persistent vector storage; the default in-memory Qdrant database is lost when the backend restarts.
+2. In the Streamlit Community Cloud app's **Settings → Secrets**, add the public URL of the deployed API:
+
+   ```toml
+   BACKEND_URL = "https://your-api-service.onrender.com"
+   ```
+
+3. Restart or redeploy the Streamlit app. Check `https://your-api-service.onrender.com/api/health`; the app should show **Backend Online** and **Qdrant Active (url)**.
+
+The Render free plan may spin down an idle API, causing a delay on its first request after inactivity.
+
 ### Start Backend & Frontend
 Terminal 1:
 ```powershell

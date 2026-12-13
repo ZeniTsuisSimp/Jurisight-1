@@ -14,7 +14,7 @@ services:
         value: openai/gpt-oss-20b
       - key: USE_EMBEDDINGS
         value: "true"
-      - key: ENDEE_BASE_URL
+      - key: QDRANT_URL
         sync: false
-      - key: ENDEE_TOKEN
+      - key: QDRANT_API_KEY
         sync: false
